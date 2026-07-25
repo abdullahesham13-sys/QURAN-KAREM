@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تلاوة القرآن الكريم</title>
+    <!-- استدعاء خطوط عربية جميلة من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* الألوان والخطوط الأساسية */
+        :root {
+            --primary-color: #0e5b88; /* أخضر إسلامي */
+            --secondary-color: #d4af37; /* ذهبي */
+            --bg-color: #f4f6f5;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+        /* تصميم الترويسة (Header) */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+        header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            margin: 0;
+        }
+        header p {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+        }
+        /* تصميم الحاوية التي تضم القراء */
+        .container {
+            max-width: 1000px;
+            margin: 2.5rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        /* تصميم بطاقة كل قارئ */
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+        /* تصميم مشغل الصوت */
+        audio {
+            width: 100%;
+            margin-top: 1rem;
+            outline: none;
+        }
+        /* تصميم التذييل (Footer) */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>القرآن الكريم</h1>
+        <p>استمع إلى سورة الفاتحة بصوت نخبة من القراء</p>
+    </header>
+
+    <main class="container">
+        <!-- الشيخ مشاري العفاسي -->
+        <div class="card">
+            <h2>الشيخ مشاري راشد العفاسي</h2>
+            <p>سورة الفاتحة</p>
+            <audio controls>
+                <source src="https://server8.mp3quran.net/afs/001.mp3" type="audio/mpeg">
+                متصفحك لا يدعم تشغيل الصوت.
+            </audio>
+        </div>
+
+        <!-- الشيخ عبد الرحمن السديس -->
+        <div class="card">
+            <h2>الشيخ عبد الرحمن السديس</h2>
+            <p>سورة الفاتحة</p>
+            <audio controls>
+                <source src="https://server11.mp3quran.net/sds/001.mp3" type="audio/mpeg">
+                متصفحك لا يدعم تشغيل الصوت.
+            </audio>
+        </div>
+
+        <!-- الشيخ ماهر المعيقلي -->
+        <div class="card">
+            <h2>الشيخ ماهر المعيقلي</h2>
+            <p>سورة الفاتحة</p>
+            <audio controls>
+                <source src="https://server12.mp3quran.net/maher/001.mp3" type="audio/mpeg">
+                متصفحك لا يدعم تشغيل الصوت.
+            </audio>
+        </div>
+
+        <!-- الشيخ ياسر الدوسري -->
+        <div class="card">
+            <h2>الشيخ ياسر الدوسري</h2>
+            <p>سورة الفاتحة</p>
+            <audio controls>
+                <source src="https://server11.mp3quran.net/yasser/001.mp3" type="audio/mpeg">
+                متصفحك لا يدعم تشغيل الصوت.
+            </audio>
+        </div>
+
+        <!-- الشيخ سعود الشريم -->
+        <div class="card">
+            <h2>الشيخ سعود الشريم</h2>
+            <p>سورة الفاتحة</p>
+            <audio controls>
+                <source src="https://server7.mp3quran.net/shur/001.mp3" type="audio/mpeg">
+                متصفحك لا يدعم تشغيل الصوت.
+            </audio>
+        </div>
+    </main>
+
+    <footer>
+        <p>تقبل الله منا ومنكم صالح الأعمال</p>
+    </footer>
+
+    <!-- كود جافا سكريبت لمنع تشغيل أكثر من صوت في نفس الوقت -->
+    <script>
+        document.addEventListener('play', function(e){
+            var audios = document.getElementsByTagName('audio');
+            for(var i = 0, len = audios.length; i < len;i++){
+                if(audios[i] != e.target){
+                    audios[i].pause();
+                }
+            }
+        }, true);
+    </script>
+</body>
+</html>
